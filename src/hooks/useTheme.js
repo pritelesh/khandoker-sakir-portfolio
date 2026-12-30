@@ -3,8 +3,8 @@ import { flushSync } from 'react-dom';
 
 const STORAGE_KEY = 'ksh-theme';
 const THEME_COLORS = {
-  dark: '#070a0f',
-  light: '#f4f2ee',
+  dark: '#212529',
+  light: '#E6E9EF',
 };
 
 function readTheme() {

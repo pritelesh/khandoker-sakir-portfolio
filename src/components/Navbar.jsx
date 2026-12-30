@@ -185,33 +185,35 @@ export default function Navbar({ theme, onToggleTheme }) {
 
   return (
     <>
-      <div className="pointer-events-none fixed inset-x-0 top-0 z-[70] h-[2.5px]" aria-hidden="true">
+      <div className="pointer-events-none fixed inset-x-0 top-0 z-[70] h-[3px]" aria-hidden="true">
         <div
-          className="h-full origin-left bg-gradient-to-r from-[#ff8a1f] via-[#ffb347] to-[#fbbf24]"
+          className="h-full origin-left rounded-r-full bg-gradient-to-r from-[#ea580c] to-[#f97316]"
           style={{ transform: `scaleX(${progress})` }}
         />
       </div>
 
-      <header className={`site-header fixed inset-x-0 top-0 z-50 border-b border-transparent ${solid ? 'is-scrolled' : ''}`}>
-        <div className="container-x flex h-[72px] items-center justify-between gap-3">
+      <header
+        className={`site-header fixed inset-x-0 top-0 z-50 px-3 pt-3 sm:px-6 sm:pt-4 lg:px-10 ${solid ? 'is-scrolled' : ''}`}
+      >
+        <div className="neu-nav mx-auto flex h-16 w-full max-w-[1240px] items-center justify-between gap-3 px-3 sm:px-4">
           <a
             href="#home"
             onClick={closeMenu}
             aria-label="Khandoker Sakir Hussain — home"
-            className="inline-flex flex-none items-baseline font-display text-[1.5rem] font-extrabold leading-none tracking-[-0.055em] text-[var(--text)]"
+            className="inline-flex flex-none items-baseline pl-1 font-display text-[1.4rem] font-extrabold leading-none tracking-[-0.055em] text-[var(--text)]"
           >
             KSH<span className="text-[var(--accent)]">.</span>
           </a>
 
           <nav
             aria-label="Primary"
-            className="absolute left-1/2 top-1/2 hidden -translate-x-1/2 -translate-y-1/2 items-center gap-0.5 lg:flex"
+            className="hidden min-w-0 flex-1 items-center justify-center gap-1 lg:flex xl:absolute xl:left-1/2 xl:top-1/2 xl:flex-none xl:-translate-x-1/2 xl:-translate-y-1/2 xl:gap-1.5"
           >
             {navLinks.map((link) => (
               <a
                 key={link.id}
                 href={link.href}
-                className={`nav-link ${active === link.id ? 'is-active' : ''}`}
+                className={`nav-link lg:gap-1 lg:px-2.5 xl:gap-[0.42rem] xl:px-3.5 ${active === link.id ? 'is-active' : ''}`}
                 aria-current={active === link.id ? 'location' : undefined}
               >
                 {link.label}
@@ -222,21 +224,25 @@ export default function Navbar({ theme, onToggleTheme }) {
           <div className="flex flex-none items-center gap-2 sm:gap-2.5">
             <button
               type="button"
-              onClick={onToggleTheme}
-              className="theme-toggle"
+              role="switch"
+              aria-checked={theme === 'dark'}
               aria-label={theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}
               title={theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}
+              onClick={onToggleTheme}
+              className="theme-toggle"
             >
-              <Sun
-                size={17}
-                strokeWidth={2.1}
-                className={theme === 'dark' ? 'rotate-0 scale-100 opacity-100' : 'rotate-90 scale-50 opacity-0'}
-              />
-              <Moon
-                size={17}
-                strokeWidth={2.1}
-                className={theme === 'light' ? 'rotate-0 scale-100 opacity-100' : '-rotate-90 scale-50 opacity-0'}
-              />
+              <span className="theme-toggle-knob" aria-hidden="true">
+                <Sun
+                  size={13}
+                  strokeWidth={2.4}
+                  className={theme === 'dark' ? 'rotate-90 scale-50 opacity-0' : 'rotate-0 scale-100 opacity-100'}
+                />
+                <Moon
+                  size={13}
+                  strokeWidth={2.4}
+                  className={theme === 'light' ? '-rotate-90 scale-50 opacity-0' : 'rotate-0 scale-100 opacity-100'}
+                />
+              </span>
             </button>
 
             <a
@@ -254,7 +260,7 @@ export default function Navbar({ theme, onToggleTheme }) {
               ref={triggerRef}
               type="button"
               onClick={() => setOpen((value) => !value)}
-              className="theme-toggle menu-toggle"
+              className="icon-btn menu-toggle"
               aria-label={open ? 'Close navigation menu' : 'Open navigation menu'}
               aria-haspopup="dialog"
               aria-expanded={open}
@@ -281,12 +287,12 @@ export default function Navbar({ theme, onToggleTheme }) {
           aria-modal="true"
           aria-labelledby="mobile-drawer-title"
         >
-          <div className="flex items-center justify-between gap-3 border-b border-[var(--line)] px-5 py-4">
+          <div className="flex items-center justify-between gap-3 px-5 pb-4 pt-5">
             <div className="min-w-0">
-              <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-[var(--accent)]">Menu</p>
+              <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-[var(--accent-ink)]">Menu</p>
               <h2
                 id="mobile-drawer-title"
-                className="mt-1 font-display text-lg font-extrabold leading-none tracking-[-0.04em] text-[var(--text)]"
+                className="mt-1.5 font-display text-lg font-extrabold leading-none tracking-[-0.04em] text-[var(--text)]"
               >
                 Navigate
               </h2>
@@ -295,34 +301,38 @@ export default function Navbar({ theme, onToggleTheme }) {
               ref={closeButtonRef}
               type="button"
               onClick={closeMenu}
-              className="theme-toggle"
+              className="icon-btn"
               aria-label="Close navigation menu"
             >
               <X size={18} strokeWidth={2.2} aria-hidden="true" />
             </button>
           </div>
 
-          <div className="flex-1 overflow-y-auto overscroll-contain px-5 py-5">
+          <div className="flex-1 overflow-y-auto overscroll-contain px-5 pb-6 pt-2">
             <nav aria-label="Mobile">
-              <ul>
+              <ul className="space-y-2.5">
                 {navLinks.map((link, index) => {
                   const isActive = active === link.id;
 
                   return (
-                    <li key={link.id} className="border-b border-[var(--line)] last:border-b-0">
+                    <li key={link.id}>
                       <a
                         href={link.href}
                         onClick={(event) => handleDrawerNav(event, link)}
-                        className="group flex items-center justify-between gap-4 py-4"
+                        className={`drawer-link ${isActive ? 'is-active' : ''}`}
                         aria-current={isActive ? 'location' : undefined}
                       >
                         <span className="flex items-baseline gap-3.5">
-                          <span className="font-display text-[11px] font-bold tracking-[0.16em] text-[var(--accent)]">
+                          <span
+                            className={`font-display text-[11px] font-bold tracking-[0.16em] ${
+                              isActive ? 'text-[var(--accent-ink)]' : 'text-[var(--muted)]'
+                            }`}
+                          >
                             0{index + 1}
                           </span>
                           <span
-                            className={`font-display text-[1.15rem] font-bold tracking-[-0.025em] transition-colors duration-300 ${
-                              isActive ? 'text-[var(--accent)]' : 'text-[var(--text)]'
+                            className={`font-display text-[1.08rem] font-bold tracking-[-0.025em] ${
+                              isActive ? 'text-[var(--accent-ink)]' : 'text-[var(--text)]'
                             }`}
                           >
                             {link.label}
@@ -331,7 +341,7 @@ export default function Navbar({ theme, onToggleTheme }) {
                         <ArrowUpRight
                           size={18}
                           strokeWidth={2}
-                          className="flex-none text-[var(--muted)] transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-[var(--accent)]"
+                          className={`flex-none ${isActive ? 'text-[var(--accent-ink)]' : 'text-[var(--muted)]'}`}
                           aria-hidden="true"
                         />
                       </a>
@@ -354,39 +364,41 @@ export default function Navbar({ theme, onToggleTheme }) {
               </a>
             </div>
 
-            <div className="mt-3 grid gap-2">
+            <div className="mt-4 grid gap-2.5">
               <a
                 href={`mailto:${profile.email}`}
                 onClick={closeMenu}
-                className="flex items-center gap-3 rounded-xl border border-[var(--line)] bg-[var(--surface-2)] px-3.5 py-3 text-sm font-medium text-[var(--text-soft)] transition-colors duration-300 hover:border-[var(--accent-border)] hover:text-[var(--text)]"
+                className="neu-pressed-sm flex items-center gap-3 rounded-2xl px-4 py-3 text-sm font-medium text-[var(--text-soft)] transition-colors duration-300 hover:text-[var(--text)]"
               >
-                <Mail size={15} strokeWidth={2.1} className="flex-none text-[var(--accent)]" aria-hidden="true" />
+                <Mail size={15} strokeWidth={2.1} className="flex-none text-[var(--accent-ink)]" aria-hidden="true" />
                 <span className="min-w-0 truncate">{profile.email}</span>
               </a>
               <a
                 href={profile.phoneHref}
                 onClick={closeMenu}
-                className="flex items-center gap-3 rounded-xl border border-[var(--line)] bg-[var(--surface-2)] px-3.5 py-3 text-sm font-medium text-[var(--text-soft)] transition-colors duration-300 hover:border-[var(--accent-border)] hover:text-[var(--text)]"
+                className="neu-pressed-sm flex items-center gap-3 rounded-2xl px-4 py-3 text-sm font-medium text-[var(--text-soft)] transition-colors duration-300 hover:text-[var(--text)]"
               >
-                <Phone size={15} strokeWidth={2.1} className="flex-none text-[var(--accent)]" aria-hidden="true" />
+                <Phone size={15} strokeWidth={2.1} className="flex-none text-[var(--accent-ink)]" aria-hidden="true" />
                 <span className="min-w-0 truncate">{profile.phone}</span>
               </a>
             </div>
 
-            <div className="mt-6 space-y-2.5 border-t border-[var(--line)] pt-5 text-xs leading-relaxed text-[var(--muted)]">
+            <div className="neu-groove mt-6" aria-hidden="true" />
+
+            <div className="mt-5 space-y-2.5 text-xs leading-relaxed text-[var(--muted)]">
               <p className="flex items-start gap-2.5">
                 <MapPin
                   size={14}
                   strokeWidth={2.1}
-                  className="mt-[0.12rem] flex-none text-[var(--accent)]"
+                  className="mt-[0.12rem] flex-none text-[var(--accent-ink)]"
                   aria-hidden="true"
                 />
                 <span>{profile.location}</span>
               </p>
               <p className="flex items-start gap-2.5">
                 <span className="relative mt-[0.3rem] flex h-2 w-2 flex-none" aria-hidden="true">
-                  <span className="status-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400" />
-                  <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-400" />
+                  <span className="status-ping status-dot absolute inline-flex h-full w-full rounded-full" />
+                  <span className="status-dot relative inline-flex h-2 w-2 rounded-full" />
                 </span>
                 <span>{profile.availability}</span>
               </p>

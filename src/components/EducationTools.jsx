@@ -5,8 +5,10 @@ import { education, languages, tools } from '../data/content';
 
 function SubHeading({ icon: Icon, children }) {
   return (
-    <h3 className="flex items-center gap-2.5 text-[11px] font-semibold uppercase tracking-[0.24em] text-[var(--accent)]">
-      <Icon size={16} strokeWidth={2.2} aria-hidden="true" />
+    <h3 className="flex items-center gap-3 text-[11px] font-semibold uppercase tracking-[0.24em] text-[var(--accent-ink)]">
+      <span className="icon-tile icon-tile-sm">
+        <Icon size={15} strokeWidth={2.2} aria-hidden="true" />
+      </span>
       {children}
     </h3>
   );
@@ -14,7 +16,7 @@ function SubHeading({ icon: Icon, children }) {
 
 export default function EducationTools() {
   return (
-    <section id="education" aria-labelledby="education-title" className="section-pad section-band">
+    <section id="education" aria-labelledby="education-title" className="section-pad">
       <div className="container-x">
         <Reveal>
           <SectionHeading
@@ -32,49 +34,49 @@ export default function EducationTools() {
           />
         </Reveal>
 
-        <div className="mt-12 grid gap-10 sm:mt-14 lg:grid-cols-2 lg:gap-12">
+        <div className="mt-12 grid gap-12 sm:mt-14 lg:grid-cols-2 lg:gap-12">
           {/* Education */}
           <div className="min-w-0">
             <Reveal>
               <SubHeading icon={GraduationCap}>Education</SubHeading>
             </Reveal>
 
-            <div className="mt-5 space-y-5">
+            <div className="mt-6 space-y-6">
               {education.map((item, index) => {
                 const Icon = item.icon;
 
                 return (
                   <Reveal key={item.degree} delay={80 + index * 90} className="h-full">
-                    <article className="lift-card glass-card flex h-full flex-col rounded-[1.75rem] p-6 sm:p-7">
+                    <article className="lift-card neu-raised flex h-full flex-col rounded-[24px] p-6 sm:p-7">
                       <div className="flex items-start justify-between gap-4">
                         <span className="icon-tile">
                           <Icon size={20} strokeWidth={2} aria-hidden="true" />
                         </span>
                         <span
-                          className={`inline-flex items-center rounded-full border px-3 py-1.5 text-[10.5px] font-bold uppercase tracking-[0.14em] ${
-                            item.current
-                              ? 'border-[var(--accent-border)] bg-[var(--accent-soft)] text-[var(--accent)]'
-                              : 'border-[var(--line)] bg-[var(--surface-2)] text-[var(--muted)]'
+                          className={`neu-pressed-sm inline-flex items-center rounded-full px-3 py-1.5 text-[10.5px] font-bold uppercase tracking-[0.14em] ${
+                            item.current ? 'text-[var(--accent-ink)]' : 'text-[var(--muted)]'
                           }`}
                         >
                           {item.status}
                         </span>
                       </div>
 
-                      <h4 className="mt-5 font-display text-[1.28rem] font-bold leading-[1.22] tracking-[-0.03em] text-[var(--text)]">
+                      <h4 className="mt-6 font-display text-[1.28rem] font-bold leading-[1.22] tracking-[-0.03em] text-[var(--text)]">
                         {item.degree}
                       </h4>
                       <p className="mt-2 flex items-center gap-1.5 text-[0.86rem] font-medium text-[var(--text-soft)]">
                         <CalendarDays
                           size={14}
                           strokeWidth={2.1}
-                          className="flex-none text-[var(--accent)]"
+                          className="flex-none text-[var(--accent-ink)]"
                           aria-hidden="true"
                         />
                         {item.period}
                       </p>
 
-                      <div className="mt-5 space-y-2 border-t border-[var(--line)] pt-5">
+                      <div className="neu-groove mt-5" aria-hidden="true" />
+
+                      <div className="mt-5 space-y-2">
                         <p className="text-[0.95rem] font-semibold leading-[1.55] text-[var(--text)]">
                           {item.institution}
                         </p>
@@ -82,7 +84,7 @@ export default function EducationTools() {
                           <MapPin
                             size={14}
                             strokeWidth={2.1}
-                            className="mt-[0.2rem] flex-none text-[var(--accent)]"
+                            className="mt-[0.2rem] flex-none text-[var(--accent-ink)]"
                             aria-hidden="true"
                           />
                           <span>{item.location}</span>
@@ -96,15 +98,15 @@ export default function EducationTools() {
           </div>
 
           {/* Tools & Languages */}
-          <div className="min-w-0 space-y-9">
+          <div className="min-w-0 space-y-10">
             <div>
               <Reveal>
                 <SubHeading icon={Wrench}>Tools</SubHeading>
               </Reveal>
 
-              <Reveal delay={80} className="mt-5">
-                <article className="lift-card glass-card rounded-[1.75rem] p-6 sm:p-7">
-                  <ul className="flex flex-wrap gap-2.5">
+              <Reveal delay={80} className="mt-6">
+                <article className="lift-card neu-raised rounded-[24px] p-6 sm:p-7">
+                  <ul className="flex flex-wrap gap-3">
                     {tools.map((tool) => {
                       const Icon = tool.icon;
 
@@ -127,9 +129,9 @@ export default function EducationTools() {
                 <SubHeading icon={Languages}>Languages</SubHeading>
               </Reveal>
 
-              <Reveal delay={120} className="mt-5">
-                <article className="lift-card glass-card rounded-[1.75rem] p-6 sm:p-7">
-                  <ul className="divide-y divide-[var(--line)]">
+              <Reveal delay={120} className="mt-6">
+                <article className="lift-card neu-raised rounded-[24px] p-6 sm:p-7">
+                  <ul className="groove-list">
                     {languages.map((language) => (
                       <li
                         key={language.name}
@@ -141,7 +143,7 @@ export default function EducationTools() {
                         <span className="flex flex-wrap items-center gap-x-2.5 gap-y-1.5">
                           <span className="text-[0.86rem] font-medium text-[var(--muted)]">{language.level}</span>
                           {language.credential ? (
-                            <span className="inline-flex items-center rounded-full border border-[var(--accent-border)] bg-[var(--accent-soft)] px-2.5 py-1 text-[10.5px] font-bold tracking-[0.06em] text-[var(--accent)]">
+                            <span className="neu-pressed-sm inline-flex items-center rounded-full px-2.5 py-1 text-[10.5px] font-bold tracking-[0.06em] text-[var(--accent-ink)]">
                               {language.credential}
                             </span>
                           ) : null}

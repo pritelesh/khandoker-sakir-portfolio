@@ -9,32 +9,33 @@ function ExperienceCard({ job, index }) {
   const panelId = `experience-panel-${job.id}`;
 
   return (
-    <Reveal delay={index * 110} className="relative pl-8 sm:pl-12">
+    <Reveal delay={index * 110} className="relative pl-9 sm:pl-14">
       {/* Timeline node */}
       <span
         aria-hidden="true"
-        className={`absolute left-0 top-[30px] grid h-[15px] w-[15px] place-items-center rounded-full sm:top-[38px] sm:h-[19px] sm:w-[19px] ${
-          job.featured
-            ? 'border-2 border-[var(--accent)] bg-[var(--accent)] shadow-[0_0_0_5px_var(--accent-soft)]'
-            : 'border-2 border-[var(--line-strong)] bg-[var(--bg-soft)]'
+        className={`timeline-node absolute left-0 top-[26px] h-[15px] w-[15px] sm:top-[32px] sm:h-[19px] sm:w-[19px] ${
+          job.featured ? 'is-featured' : ''
         }`}
-      >
-        {job.featured ? <span className="h-1.5 w-1.5 rounded-full bg-[#1b0e02]" /> : null}
-      </span>
+      />
 
-      <article className="timeline-card glass-card rounded-[1.75rem] p-6 sm:p-8">
+      <article className="timeline-card neu-raised rounded-[26px] p-6 sm:p-8">
         {/* Period, location & tenure */}
         <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
           <span className="inline-flex items-center gap-1.5 text-xs font-medium text-[var(--muted)]">
-            <CalendarDays size={14} strokeWidth={2.1} className="flex-none text-[var(--accent)]" aria-hidden="true" />
+            <CalendarDays
+              size={14}
+              strokeWidth={2.1}
+              className="flex-none text-[var(--accent-ink)]"
+              aria-hidden="true"
+            />
             {job.period}
           </span>
-          <span aria-hidden="true" className="hidden h-1 w-1 flex-none rounded-full bg-[var(--line-strong)] sm:block" />
+          <span aria-hidden="true" className="hidden h-1 w-1 flex-none rounded-full bg-[var(--shadow-dark)] sm:block" />
           <span className="inline-flex items-center gap-1.5 text-xs font-medium text-[var(--muted)]">
-            <MapPin size={14} strokeWidth={2.1} className="flex-none text-[var(--accent)]" aria-hidden="true" />
+            <MapPin size={14} strokeWidth={2.1} className="flex-none text-[var(--accent-ink)]" aria-hidden="true" />
             {job.location}
           </span>
-          <span className="ml-auto inline-flex items-center rounded-full border border-[var(--accent-border)] bg-[var(--accent-soft)] px-3 py-1 text-[10.5px] font-bold uppercase tracking-[0.14em] text-[var(--accent)]">
+          <span className="neu-pressed-sm ml-auto inline-flex items-center rounded-full px-3 py-1.5 text-[10.5px] font-bold uppercase tracking-[0.14em] text-[var(--accent-ink)]">
             {job.tenure}
           </span>
         </div>
@@ -47,7 +48,7 @@ function ExperienceCard({ job, index }) {
           <span className="font-display font-bold tracking-[-0.01em] text-[var(--text)]">{job.company}</span>
           {job.meta ? (
             <>
-              <span aria-hidden="true" className="mx-2 text-[var(--line-strong)]">
+              <span aria-hidden="true" className="mx-2 text-[var(--shadow-dark)]">
                 /
               </span>
               <span className="text-[var(--muted)]">{job.meta}</span>
@@ -57,34 +58,28 @@ function ExperienceCard({ job, index }) {
         <p className="mt-3 max-w-2xl text-[0.94rem] leading-[1.75] text-[var(--muted)]">{job.summary}</p>
 
         {/* Expandable key highlights */}
-        <div className="mt-6 border-t border-[var(--line)]">
+        <div className="mt-6">
           <button
             type="button"
             onClick={() => setOpen((value) => !value)}
             aria-expanded={open}
             aria-controls={panelId}
-            className="group flex w-full items-center justify-between gap-3 rounded-2xl py-4 text-left"
+            className={`highlight-toggle ${open ? 'is-open' : ''}`}
           >
             <span className="flex min-w-0 flex-wrap items-center gap-x-2.5 gap-y-1">
-              <span className="font-display text-[10.5px] font-bold uppercase tracking-[0.16em] text-[var(--accent)] sm:text-[11px] sm:tracking-[0.18em]">
+              <span className="font-display text-[10.5px] font-bold uppercase tracking-[0.16em] text-[var(--accent-ink)] sm:text-[11px] sm:tracking-[0.18em]">
                 Key highlights
               </span>
-              <span className="inline-flex h-5 min-w-5 flex-none items-center justify-center rounded-full border border-[var(--line)] bg-[var(--surface-2)] px-1.5 text-[11px] font-semibold text-[var(--muted)]">
+              <span className="neu-pressed-sm inline-flex h-5 min-w-5 flex-none items-center justify-center rounded-full px-1.5 text-[11px] font-semibold text-[var(--muted)]">
                 {job.highlights.length}
               </span>
             </span>
 
             <span className="flex flex-none items-center gap-2.5">
-              <span className="hidden text-xs font-semibold text-[var(--muted)] transition-colors duration-300 group-hover:text-[var(--text)] sm:inline">
+              <span className="hidden text-xs font-semibold text-[var(--muted)] sm:inline">
                 {open ? 'Hide details' : 'View details'}
               </span>
-              <span
-                className={`grid h-8 w-8 flex-none place-items-center rounded-full border transition-all duration-300 ${
-                  open
-                    ? 'rotate-180 border-[var(--accent-border)] bg-[var(--accent-soft)] text-[var(--accent)]'
-                    : 'border-[var(--line-strong)] bg-[var(--surface-2)] text-[var(--text-soft)] group-hover:border-[var(--accent-border)] group-hover:text-[var(--accent)]'
-                }`}
-              >
+              <span className={`chevron-knob ${open ? 'is-open' : ''}`}>
                 <ChevronDown size={16} strokeWidth={2.3} aria-hidden="true" />
               </span>
             </span>
@@ -92,7 +87,7 @@ function ExperienceCard({ job, index }) {
 
           <div id={panelId} className={`exp-panel ${open ? 'is-open' : ''}`} aria-hidden={!open} inert={!open}>
             <div>
-              <ol className="divide-y divide-[var(--line)] border-t border-[var(--line)]">
+              <ol className="groove-list mt-3">
                 {job.highlights.map((highlight) => {
                   const HighlightIcon = highlight.icon;
 
@@ -129,7 +124,7 @@ function ExperienceCard({ job, index }) {
 
 export default function Experience() {
   return (
-    <section id="experience" aria-labelledby="experience-title" className="section-pad section-band">
+    <section id="experience" aria-labelledby="experience-title" className="section-pad">
       <div className="container-x">
         <Reveal>
           <SectionHeading
@@ -147,13 +142,13 @@ export default function Experience() {
           />
         </Reveal>
 
-        <div className="mt-12 grid gap-10 sm:mt-14 lg:grid-cols-12 lg:gap-10 xl:gap-12">
+        <div className="mt-12 grid gap-12 sm:mt-14 lg:grid-cols-12 lg:gap-10 xl:gap-12">
           {/* Timeline */}
           <div className="min-w-0 lg:col-span-8">
             <div className="relative">
               <div
                 aria-hidden="true"
-                className="absolute bottom-3 left-[7px] top-3 w-px bg-gradient-to-b from-[var(--accent)] via-[var(--line-strong)] to-transparent sm:left-[9px]"
+                className="timeline-track neu-pressed absolute bottom-3 left-0 top-3 w-[15px] rounded-full sm:w-[19px]"
               />
 
               <div className="space-y-6 sm:space-y-8">
@@ -164,7 +159,7 @@ export default function Experience() {
             </div>
 
             <Reveal delay={120}>
-              <p className="mt-7 flex items-start gap-2.5 pl-8 text-xs leading-relaxed text-[var(--muted)] sm:pl-12">
+              <p className="mt-7 flex items-start gap-2.5 pl-9 text-xs leading-relaxed text-[var(--muted)] sm:pl-14">
                 <span className="mt-1.5 h-1.5 w-1.5 flex-none rounded-full bg-[var(--accent)]" aria-hidden="true" />
                 <span>Career timeline: October 2013 – October 2025 · Fintech, ISP, and IT services.</span>
               </p>
@@ -175,18 +170,14 @@ export default function Experience() {
           <aside className="min-w-0 lg:col-span-4">
             <Reveal delay={160}>
               <div className="lg:sticky lg:top-28">
-                <div className="glass-card overflow-hidden rounded-[1.75rem] p-6 sm:p-7">
-                  <div
-                    aria-hidden="true"
-                    className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-[#ff8a1f] via-[#fbbf24] to-transparent"
-                  />
-
+                <div className="neu-raised overflow-hidden rounded-[26px] p-6 sm:p-7">
                   <div className="flex items-center justify-between gap-3">
                     <div>
-                      <p className="text-[10.5px] font-bold uppercase tracking-[0.2em] text-[var(--accent)]">
+                      <p className="flex items-center gap-2.5 text-[10.5px] font-bold uppercase tracking-[0.2em] text-[var(--accent-ink)]">
+                        <span aria-hidden="true" className="h-1.5 w-1.5 flex-none rounded-full bg-[var(--accent)]" />
                         Career snapshot
                       </p>
-                      <h3 className="mt-2 font-display text-xl font-bold tracking-[-0.03em] text-[var(--text)]">
+                      <h3 className="mt-2.5 font-display text-xl font-bold tracking-[-0.03em] text-[var(--text)]">
                         Experience that compounds
                       </h3>
                     </div>
@@ -195,12 +186,9 @@ export default function Experience() {
                     </span>
                   </div>
 
-                  <dl className="mt-6 space-y-5">
-                    {careerSnapshot.map((item, index) => (
-                      <div
-                        key={item.label}
-                        className={`pb-5 ${index < careerSnapshot.length - 1 ? 'border-b border-[var(--line)]' : 'pb-0'}`}
-                      >
+                  <dl className="groove-list mt-6">
+                    {careerSnapshot.map((item) => (
+                      <div key={item.label} className="pb-5 pt-5 first:pt-0 last:pb-0">
                         <dt className="font-display text-[1.55rem] font-extrabold leading-none tracking-[-0.045em] text-[var(--text)]">
                           {item.value}
                         </dt>
@@ -209,9 +197,14 @@ export default function Experience() {
                     ))}
                   </dl>
 
-                  <div className="mt-6 rounded-2xl border border-[var(--line)] bg-[var(--surface-2)] p-4">
+                  <div className="neu-pressed mt-6 rounded-2xl p-4">
                     <div className="flex items-start gap-3">
-                      <MapPin size={16} strokeWidth={2.1} className="mt-0.5 flex-none text-[var(--accent)]" aria-hidden="true" />
+                      <MapPin
+                        size={16}
+                        strokeWidth={2.1}
+                        className="mt-0.5 flex-none text-[var(--accent-ink)]"
+                        aria-hidden="true"
+                      />
                       <div>
                         <p className="text-[10.5px] font-bold uppercase tracking-[0.16em] text-[var(--muted)]">
                           Open to opportunities
@@ -229,7 +222,7 @@ export default function Experience() {
                     className="btn btn-primary btn-sm mt-5 w-full"
                     aria-label="Download Khandoker Sakir Hussain's CV as a PDF"
                   >
-                    <Download size={15} strokeWidth={2.4} aria-hidden="true" />
+                    <Download size={15} strokeWidth={2.4} className="btn-icon" aria-hidden="true" />
                     Download CV
                   </a>
                 </div>

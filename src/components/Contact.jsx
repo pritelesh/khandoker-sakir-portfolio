@@ -100,10 +100,8 @@ function ContactToast({ toast, onClose }) {
             )}
           </span>
           <div className="min-w-0 flex-1">
-            <p className="font-display text-[0.92rem] font-bold leading-snug tracking-[-0.015em] text-[#f4f7fb]">
-              {toast.title}
-            </p>
-            <p className="mt-1 text-xs leading-relaxed text-[#a9b6c8]">{toast.message}</p>
+            <p className="contact-toast-title">{toast.title}</p>
+            <p className="contact-toast-message">{toast.message}</p>
           </div>
           <button type="button" onClick={onClose} aria-label="Dismiss notification" className="contact-toast-close">
             <X size={14} strokeWidth={2.4} aria-hidden="true" />
@@ -206,13 +204,9 @@ export default function Contact() {
 
   return (
     <section id="contact" aria-labelledby="contact-title" className="section-pad relative overflow-hidden">
-      <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-0">
-        <div className="absolute bottom-0 left-1/2 h-[70%] w-[85%] -translate-x-1/2 rounded-full bg-[#ff8a1f] opacity-[0.07] blur-[130px]" />
-      </div>
-
       <div className="container-x relative z-10">
         <Reveal>
-          <div className="contact-panel rounded-[1.75rem] p-4 sm:rounded-[2.5rem] sm:p-10 xl:p-14">
+          <div className="contact-panel neu-raised rounded-[28px] p-4 sm:rounded-[36px] sm:p-10 xl:p-14">
             <div className="grid gap-10 lg:grid-cols-12 lg:gap-10 xl:gap-12">
               {/* Invitation + direct contact */}
               <div className="min-w-0 lg:col-span-6">
@@ -235,16 +229,16 @@ export default function Contact() {
                     <h3 className="text-[10.5px] font-bold uppercase tracking-[0.2em] text-[var(--muted)]">
                       Direct contact
                     </h3>
-                    <span className="inline-flex items-center gap-2 rounded-full border border-emerald-400/25 bg-emerald-400/[0.08] px-3 py-1.5 text-[10.5px] font-semibold text-emerald-300">
+                    <span className="neu-pressed-sm inline-flex items-center gap-2 rounded-full px-3.5 py-2 text-[10.5px] font-semibold text-[var(--accent-ink)]">
                       <span className="relative flex h-1.5 w-1.5" aria-hidden="true">
-                        <span className="status-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400" />
-                        <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-emerald-400" />
+                        <span className="status-ping status-dot absolute inline-flex h-full w-full rounded-full" />
+                        <span className="status-dot relative inline-flex h-1.5 w-1.5 rounded-full" />
                       </span>
                       Open to Opportunities
                     </span>
                   </div>
 
-                  <ul className="mt-4 space-y-2.5">
+                  <ul className="mt-5 space-y-3 sm:space-y-3.5">
                     {contactMethods.map((method) => {
                       const Icon = METHOD_ICONS[method.id];
                       const copied = copiedId === method.id;
@@ -252,7 +246,7 @@ export default function Contact() {
                       return (
                         <li
                           key={method.id}
-                          className={`contact-method flex items-center gap-2.5 rounded-2xl border border-white/[0.07] bg-white/[0.035] p-3 sm:gap-3.5 sm:p-3.5 ${
+                          className={`contact-method neu-raised-sm flex items-center gap-3 rounded-2xl p-3 sm:gap-3.5 sm:p-3.5 ${
                             copied ? 'is-copied' : ''
                           }`}
                         >
@@ -328,11 +322,11 @@ export default function Contact() {
                     noValidate
                     onSubmit={handleSubmit}
                     aria-labelledby="contact-form-title"
-                    className="contact-form-card flex h-full flex-col p-4 sm:p-8"
+                    className="contact-form-card neu-raised flex h-full flex-col rounded-[24px] p-5 sm:p-8"
                   >
                     <div className="flex items-start justify-between gap-4">
                       <div className="min-w-0">
-                        <p className="text-[10.5px] font-bold uppercase tracking-[0.2em] text-[var(--accent)]">
+                        <p className="text-[10.5px] font-bold uppercase tracking-[0.2em] text-[var(--accent-ink)]">
                           {contactCopy.form.eyebrow}
                         </p>
                         <h3
@@ -441,13 +435,8 @@ export default function Contact() {
                     </div>
 
                     <div className="mt-6 flex flex-col gap-3.5 sm:flex-row sm:items-center sm:gap-4">
-                      <button type="submit" className="btn btn-primary group w-full flex-none sm:w-auto">
-                        <Send
-                          size={16}
-                          strokeWidth={2.3}
-                          className="transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
-                          aria-hidden="true"
-                        />
+                      <button type="submit" className="btn btn-primary w-full flex-none sm:w-auto">
+                        <Send size={16} strokeWidth={2.3} className="btn-icon" aria-hidden="true" />
                         {contactCopy.form.submitLabel}
                       </button>
                       <p className="text-xs leading-relaxed text-[var(--muted)]">{contactCopy.form.privacyNote}</p>

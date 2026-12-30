@@ -2,8 +2,8 @@ export default function SectionHeading({ id, index, kicker, title, description, 
   return (
     <div className={className}>
       <div className="flex items-center gap-3">
-        <span className="font-display text-xs font-bold tracking-[0.18em] text-[var(--accent)]">{index}</span>
-        <span aria-hidden="true" className="h-px w-7 bg-[var(--line-strong)]" />
+        <span className="font-display text-xs font-bold tracking-[0.18em] text-[var(--accent-ink)]">{index}</span>
+        <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-[var(--accent)]" />
         <span className="text-[11px] font-semibold uppercase tracking-[0.24em] text-[var(--muted)]">{kicker}</span>
       </div>
       <h2

@@ -4,16 +4,37 @@ A corporate-modern personal portfolio for **Khandoker Sakir Hussain** — IT Ser
 
 ## Highlights
 
-- **Executive visual direction** — deep slate/charcoal dark mode by default, crisp warm-light alternative, glassmorphism KPI cards, and restrained orange/amber highlights.
-- **Dark / light theme toggle** — animated circular reveal where the View Transitions API is supported, with graceful fallback, `localStorage` persistence, and a no-flash inline boot script.
-- **Responsive, mobile-first layout** — an off-canvas mobile navigation drawer (focus trap, Escape to close, scroll lock, inert background), fluid type, and layout checks from 320px through 1440px+.
-- **Complete single-page narrative** — Hero, About & Core Competencies, Professional Experience (expandable timeline), Key Projects & Recognition, Education, Tools & Languages, Contact, and Footer.
+- **Executive Soft UI direction** — a refined neumorphic (tactile) design system: cool alabaster light mode by default (`#E6E9EF`), soft dark mode (`#212529`), dual soft shadows instead of hard borders or glows, generous card padding, and a restrained corporate-orange accent used only for active states, dots, and key highlights.
+- **Light / dark theme toggle** — a tactile neumorphic switch (knob slides across a recessed track) with an animated circular reveal where the View Transitions API is supported, a graceful fallback, `localStorage` persistence, and a no-flash inline boot script.
+- **Floating navbar** — a raised soft bar with pill links (active link is pressed with an orange dot), a scroll-progress bar, and a CV download button.
+- **Responsive, mobile-first layout** — an off-canvas mobile navigation drawer (raised pill links, focus trap, Escape to close, scroll lock, inert background), fluid type, and layout checks from 320px through 1920px.
+- **Complete single-page narrative** — Hero with three raised KPI cards (12+ Years, 9+ Years at bKash, Oracle ERP), About & Core Competencies (five raised cards with pressed icon wells), Professional Experience (recessed timeline track with raised nodes and expandable raised panels), Key Projects & Recognition (raised cards with pressed year badges), Education, Tools & Languages, Contact (pressed input wells + raised submit button), and Footer.
 - **Recognition & credentials at a glance** — award-badged project cards plus a two-column education, tools, and languages layout.
-- **Contact without a backend** — direct contact cards with one-tap copy-to-clipboard (Location, Phone, Email, LinkedIn) and a validated Name / Email / Subject / Message form that hands off to the visitor's email app via `mailto:` and confirms with an accessible toast. Nothing is stored or sent by the site itself.
-- **Motion with restraint** — smooth anchor scrolling and fade-in-up section reveals via `IntersectionObserver`, with full `prefers-reduced-motion` support.
-- **Working downloads** — a one-page A4 CV PDF and social share image are bundled in `public/`.
-- **Accessibility** — skip link, semantic landmarks, visible focus states, ARIA labelling, reduced-motion support, and a clean axe-core audit (0 WCAG A/AA violations on desktop and mobile in both themes).
+- **Contact without a backend** — direct contact cards with one-tap copy-to-clipboard (Location, Phone, Email, LinkedIn) and a validated Name / Email / Subject / Message form that hands off to the visitor's email app via `mailto:` and confirms with an accessible, theme-aware toast. Nothing is stored or sent by the site itself.
+- **Motion with restraint** — smooth anchor scrolling (with scroll-margin offset for the floating bar) and fade-in-up section reveals via `IntersectionObserver`, with full `prefers-reduced-motion` support.
+- **Working downloads** — a one-page A4 CV PDF and social share image are bundled in `public/` (see follow-ups below — both predate the latest content and redesign).
+- **Accessibility** — skip link, semantic landmarks, visible focus states, ARIA labelling, a `role="switch"` theme toggle, reduced-motion support, and WCAG AA text contrast in both themes (headings ≥ 7:1, body copy ≥ 6.5:1, orange accent text/icon tone ≥ 4.5:1).
 - **Self-hosted fonts** — Inter and Plus Jakarta Sans variable fonts via Fontsource, so no third-party font requests at runtime.
+
+## Soft UI Design System
+
+All surfaces share the exact same base colour in each theme, so depth comes purely from paired light/dark shadows. Tokens and component classes live in `src/index.css`.
+
+| Token / utility | Light | Dark |
+| --- | --- | --- |
+| Base / surface (`--bg`) | `#E6E9EF` | `#212529` |
+| Top-left highlight (`--shadow-light`) | `#FFFFFF` | `#2B3035` |
+| Bottom-right depth (`--shadow-dark`) | `#C2C9D6` | `#171A1D` |
+| Headings / body (`--text` / `--muted`) | `#1E293B` / `#475569` | `#F1F3F5` / `#ADB5BD` |
+| Accent graphics / dots (`--accent`) | `#EA580C` | `#F97316` |
+| Accent text & icons (`--accent-ink`) | `#B93F0B` | `#FB923C` |
+
+- `.neu-raised` — convex card surface: `8px 8px 16px var(--shadow-dark), -8px -8px 16px var(--shadow-light)`, 20px radius (cards override to 24–28px).
+- `.neu-raised-sm` — subtle raised surface for navbar/pills/buttons/tags: `4px 4px 8px` / `-4px -4px 8px`.
+- `.neu-pressed` / `.neu-pressed-sm` — concave inset wells for inputs, icon wells, active nav links, timeline track, year badges: `inset 5px 5px 10px` / `inset -5px -5px 10px`.
+- Buttons (`.btn`) transition from raised to pressed on `:active`, as do nav pills, the highlight toggles, copy buttons, and the theme switch.
+- `.neu-groove` / `.groove-list` / `.neu-seam-l` — recessed hairline dividers that replace hard 1px borders.
+- Accent graphics use `--accent` (`#EA580C` / `#F97316`); orange text and icons use the deeper `--accent-ink` so small text stays above WCAG AA contrast on the base colour.
 
 ## Tech Stack
 
@@ -47,7 +68,7 @@ Most site copy lives in a single file:
 
 - **`src/data/content.js`** — profile, navigation, about summary, five core competency cards, experience timeline, key projects & recognition, education, tools, languages, and contact copy.
 - **`src/components/*`** — section layouts and animation wrappers.
-- **`src/index.css`** — theme tokens, glass surfaces, buttons, and motion.
+- **`src/index.css`** — theme tokens, Soft UI surface utilities (`.neu-raised`, `.neu-raised-sm`, `.neu-pressed`, `.neu-pressed-sm`, grooves), component classes, and motion.
 - **`cv/cv.html`** — editable source for the downloadable CV.
 - **`public/Khandoker-Sakir-Hussain-CV.pdf`** — the file served by every **Download CV** button.
 - **`public/og-image.png`** — social share preview (1200×630).
@@ -64,7 +85,7 @@ The site contact details are live and defined once in `src/data/content.js` (`pr
 
 Still to review before publishing:
 
-1. **Downloadable CV / OG image are out of date** — `cv/cv.html` and `public/Khandoker-Sakir-Hussain-CV.pdf` still reflect the earlier brief: they show the old placeholder email `hello@kshussain.com`, an older LinkedIn URL, and earlier role wording. `scripts/build-og.mjs` / `public/og-image.png` also carry earlier framing (e.g. the "Migrate · Control · Assure" chips) but contain no contact details. Align them with the final content, then run `npm run build:cv` and `npm run build:og`.
+1. **Downloadable CV / OG image are out of date** — `cv/cv.html` and `public/Khandoker-Sakir-Hussain-CV.pdf` still reflect the earlier brief: they show the old placeholder email `hello@kshussain.com`, an older LinkedIn URL, and earlier role wording (and still use the previous dark, bordered styling rather than the Soft UI palette). `scripts/build-og.mjs` / `public/og-image.png` also carry earlier framing (e.g. the "Migrate · Control · Assure" chips) and the previous dark palette, but contain no contact details. Align them with the final content and design, then run `npm run build:cv` and `npm run build:og`.
 2. **Contact form is a static handoff** — submitting a valid form opens the visitor's default email app with the subject and message pre-filled and addresses it to `kh.sakir@gmail.com`; the site does not send or store anything. If you want in-page delivery later, connect the form to a form service (Formspree, Web3Forms, Netlify Forms, etc.) in `src/components/Contact.jsx`.
 3. **Canonical URL / OG image URL** — add your real domain in `index.html` and make `og:image` / `twitter:image` absolute URLs for best social preview support.
 

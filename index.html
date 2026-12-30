@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="en" class="dark">
+<html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#070a0f" />
+    <meta name="theme-color" content="#E6E9EF" />
     <title>Khandoker Sakir Hussain — IT Service Management & IT Operations</title>
     <meta
       name="description"
@@ -33,12 +33,12 @@
       (function () {
         try {
           var stored = localStorage.getItem('ksh-theme');
-          var theme = stored === 'light' ? 'light' : 'dark';
+          var theme = stored === 'dark' ? 'dark' : 'light';
           document.documentElement.classList.toggle('dark', theme === 'dark');
           var meta = document.querySelector('meta[name="theme-color"]');
-          if (meta) meta.setAttribute('content', theme === 'dark' ? '#070a0f' : '#f4f2ee');
+          if (meta) meta.setAttribute('content', theme === 'dark' ? '#212529' : '#E6E9EF');
         } catch (error) {
-          document.documentElement.classList.add('dark');
+          document.documentElement.classList.remove('dark');
         }
       })();
     </script>

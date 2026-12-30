@@ -24,31 +24,36 @@ export default function About() {
 
         {/* About summary */}
         <Reveal className="mt-12 sm:mt-14">
-          <article className="lift-card glass-card relative overflow-hidden rounded-[1.75rem] p-6 sm:p-8 lg:p-10">
-            <div
-              aria-hidden="true"
-              className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-[#ff8a1f] via-[#fbbf24] to-transparent"
-            />
-
-            <div className="grid gap-6 lg:grid-cols-12 lg:gap-10">
+          <article className="lift-card neu-raised relative overflow-hidden rounded-[28px] p-6 sm:p-8 lg:p-10">
+            <div className="grid gap-7 lg:grid-cols-12 lg:gap-10">
               <div className="min-w-0 lg:col-span-5">
-                <p className="text-[10.5px] font-bold uppercase tracking-[0.2em] text-[var(--accent)]">Profile</p>
+                <p className="flex items-center gap-2.5 text-[10.5px] font-bold uppercase tracking-[0.2em] text-[var(--accent-ink)]">
+                  <span aria-hidden="true" className="h-1.5 w-1.5 flex-none rounded-full bg-[var(--accent)]" />
+                  Profile
+                </p>
                 <h3 className="mt-4 font-display text-[1.4rem] font-semibold leading-[1.34] tracking-[-0.03em] text-[var(--text)] sm:text-[1.62rem]">
                   {about.lead}
                 </h3>
               </div>
 
-              <div className="min-w-0 lg:col-span-7 lg:border-l lg:border-[var(--line)] lg:pl-10">
+              <div className="neu-seam-l min-w-0 lg:col-span-7 lg:pl-10">
                 <div className="space-y-4 text-[0.95rem] leading-[1.8] text-[var(--muted)]">
                   {about.paragraphs.map((paragraph) => (
                     <p key={paragraph}>{paragraph}</p>
                   ))}
                 </div>
 
-                <ul className="mt-7 flex flex-wrap gap-2 border-t border-[var(--line)] pt-6">
+                <div className="neu-groove mt-7" aria-hidden="true" />
+
+                <ul className="mt-6 flex flex-wrap gap-2.5">
                   {about.focus.map((item) => (
                     <li key={item} className="tag-chip">
-                      <Check size={12} strokeWidth={2.8} className="flex-none text-[var(--accent)]" aria-hidden="true" />
+                      <Check
+                        size={12}
+                        strokeWidth={2.8}
+                        className="flex-none text-[var(--accent-ink)]"
+                        aria-hidden="true"
+                      />
                       {item}
                     </li>
                   ))}
@@ -63,8 +68,8 @@ export default function About() {
           <Reveal>
             <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between lg:gap-10">
               <div className="min-w-0">
-                <p className="flex items-center gap-3 text-[11px] font-semibold uppercase tracking-[0.24em] text-[var(--accent)]">
-                  <span aria-hidden="true" className="h-px w-7 bg-[var(--accent)]" />
+                <p className="flex items-center gap-2.5 text-[11px] font-semibold uppercase tracking-[0.24em] text-[var(--accent-ink)]">
+                  <span aria-hidden="true" className="h-1.5 w-1.5 flex-none rounded-full bg-[var(--accent)]" />
                   Core Competencies
                 </p>
                 <h3
@@ -81,7 +86,7 @@ export default function About() {
             </div>
           </Reveal>
 
-          <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-6">
+          <div className="mt-9 grid gap-5 sm:grid-cols-2 sm:gap-6 lg:grid-cols-6">
             {coreCompetencies.map((area, index) => {
               const Icon = area.icon;
               const placement =
@@ -89,7 +94,7 @@ export default function About() {
 
               return (
                 <Reveal key={area.title} delay={index * 80} className={`h-full ${placement}`}>
-                  <article className="competency-card glass-card flex h-full flex-col rounded-[1.75rem] p-6 sm:p-7">
+                  <article className="competency-card neu-raised flex h-full flex-col rounded-[24px] p-6 sm:p-7">
                     <div className="flex items-start justify-between gap-4">
                       <span className="icon-tile">
                         <Icon size={20} strokeWidth={2} aria-hidden="true" />
@@ -99,11 +104,13 @@ export default function About() {
                       </span>
                     </div>
 
-                    <h4 className="mt-5 font-display text-[1.28rem] font-bold leading-[1.22] tracking-[-0.03em] text-[var(--text)]">
+                    <h4 className="mt-6 font-display text-[1.28rem] font-bold leading-[1.22] tracking-[-0.03em] text-[var(--text)]">
                       {area.title}
                     </h4>
 
-                    <ul className="mt-5 space-y-2.5 border-t border-[var(--line)] pt-5">
+                    <div className="neu-groove mt-5" aria-hidden="true" />
+
+                    <ul className="mt-5 space-y-2.5">
                       {area.skills.map((skill) => (
                         <li
                           key={skill}
@@ -112,7 +119,7 @@ export default function About() {
                           <Check
                             size={14}
                             strokeWidth={2.8}
-                            className="mt-[0.28rem] flex-none text-[var(--accent)]"
+                            className="mt-[0.28rem] flex-none text-[var(--accent-ink)]"
                             aria-hidden="true"
                           />
                           <span>{skill}</span>

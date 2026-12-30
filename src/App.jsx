@@ -18,7 +18,7 @@ export default function App() {
       <div className="relative z-10">
         <a
           href="#main"
-          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[200] focus:rounded-full focus:bg-[#ff8a1f] focus:px-5 focus:py-3 focus:font-display focus:text-sm focus:font-bold focus:text-[#1b0e02]"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[200] focus:rounded-full focus:bg-[var(--accent-ink)] focus:px-5 focus:py-3 focus:font-display focus:text-sm focus:font-bold focus:text-[var(--bg)]"
         >
           Skip to content
         </a>

@@ -7,33 +7,23 @@ export default function Hero() {
     <section
       id="home"
       aria-labelledby="hero-title"
-      className="relative flex min-h-[100svh] items-center overflow-hidden pb-16 pt-28 sm:pt-32 lg:pb-24 lg:pt-36"
+      className="relative flex min-h-[100svh] items-center overflow-hidden pb-16 pt-28 sm:pt-32 lg:pb-24 lg:pt-32"
     >
-      {/* Section atmosphere */}
-      <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-0">
-        <div className="absolute -right-24 top-[6%] h-[420px] w-[420px] rounded-full bg-[#ff8a1f] opacity-[0.08] blur-[120px] sm:h-[560px] sm:w-[560px]" />
-        <div className="absolute -left-24 bottom-[-8%] h-[380px] w-[380px] rounded-full bg-[#38bdf8] opacity-[0.05] blur-[110px]" />
-        <div className="absolute left-[5%] top-0 hidden h-full w-px bg-gradient-to-b from-transparent via-[var(--line)] to-transparent xl:block" />
-        <div className="absolute right-[5%] top-0 hidden h-full w-px bg-gradient-to-b from-transparent via-[var(--line)] to-transparent xl:block" />
-      </div>
-
       <div className="container-x relative z-10">
-        <div className="grid items-center gap-14 lg:grid-cols-12 lg:gap-8 xl:gap-10">
+        <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-8 xl:gap-10">
           {/* Copy */}
           <div className="min-w-0 lg:col-span-6 xl:col-span-7">
             <div
-              className="hero-rise inline-flex max-w-full flex-wrap items-center gap-x-2.5 gap-y-1 rounded-full px-3.5 py-2 text-[11px] font-medium leading-none tracking-[0.01em] text-[var(--text-soft)] glass-pill sm:text-xs"
+              className="hero-rise neu-raised-sm inline-flex max-w-full flex-wrap items-center gap-x-2.5 gap-y-1 rounded-full px-4 py-2.5 text-[11px] font-medium leading-none tracking-[0.01em] text-[var(--text-soft)] sm:text-xs"
               style={{ '--reveal-delay': '60ms' }}
             >
               <span className="relative flex h-2 w-2 flex-none" aria-hidden="true">
-                <span className="status-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400" />
-                <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-400 shadow-[0_0_10px_rgba(52,211,153,0.85)]" />
+                <span className="status-ping status-dot absolute inline-flex h-full w-full rounded-full" />
+                <span className="status-dot relative inline-flex h-2 w-2 rounded-full" />
               </span>
-              <span className="whitespace-nowrap">Open to Opportunities</span>
+              <span className="whitespace-nowrap font-semibold text-[var(--text)]">Open to Opportunities</span>
               <span className="flex items-center gap-2.5 whitespace-nowrap">
-                <span className="text-[var(--accent)]" aria-hidden="true">
-                  •
-                </span>
+                <span aria-hidden="true" className="h-1 w-1 flex-none rounded-full bg-[var(--accent)]" />
                 <span>Malaysia &amp; International</span>
               </span>
             </div>
@@ -78,11 +68,11 @@ export default function Hero() {
               className="hero-rise mt-8 flex flex-col gap-3 sm:flex-row sm:items-center"
               style={{ '--reveal-delay': '400ms' }}
             >
-              <a href="#experience" className="btn btn-primary group">
+              <a href="#experience" className="btn btn-primary">
                 View Experience
-                <ArrowDown size={17} strokeWidth={2.4} className="btn-icon" aria-hidden="true" />
+                <ArrowDown size={17} strokeWidth={2.4} className="btn-icon btn-icon-down" aria-hidden="true" />
               </a>
-              <a href="#contact" className="btn btn-secondary group">
+              <a href="#contact" className="btn btn-secondary">
                 Contact Me
                 <Mail size={16} strokeWidth={2.2} className="btn-icon" aria-hidden="true" />
               </a>
@@ -93,11 +83,11 @@ export default function Hero() {
               style={{ '--reveal-delay': '480ms' }}
             >
               <span className="inline-flex items-center gap-2">
-                <ShieldCheck size={15} strokeWidth={2.1} className="text-[var(--accent)]" aria-hidden="true" />
+                <ShieldCheck size={15} strokeWidth={2.1} className="text-[var(--accent-ink)]" aria-hidden="true" />
                 Fintech-grade governance
               </span>
               <span className="inline-flex items-center gap-2">
-                <Sparkles size={15} strokeWidth={2.1} className="text-[var(--accent)]" aria-hidden="true" />
+                <Sparkles size={15} strokeWidth={2.1} className="text-[var(--accent-ink)]" aria-hidden="true" />
                 Calm, structured delivery
               </span>
             </div>

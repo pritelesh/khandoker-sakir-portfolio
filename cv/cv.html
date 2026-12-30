@@ -1,0 +1,671 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Khandoker Sakir Hussain — CV</title>
+    <style>
+      /*__FONT_INTER__*/
+      /*__FONT_JAKARTA__*/
+
+      @page {
+        size: A4;
+        margin: 0;
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      html,
+      body {
+        background: #e9e7e2;
+        color: #0d1520;
+        font-family: "Inter", "Segoe UI", Arial, sans-serif;
+        font-size: 8.7pt;
+        line-height: 1.5;
+        -webkit-font-smoothing: antialiased;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+
+      .page {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        width: 210mm;
+        height: 297mm;
+        overflow: hidden;
+        background: #ffffff;
+      }
+
+      /* ------------------------------------------------------------------ */
+      /*  Header                                                            */
+      /* ------------------------------------------------------------------ */
+
+      .hero {
+        position: relative;
+        flex: none;
+        padding: 9.5mm 14mm 7mm;
+        overflow: hidden;
+        color: #f4f7fb;
+        background:
+          radial-gradient(58% 120% at 100% 0%, rgba(255, 138, 31, 0.26), transparent 62%),
+          radial-gradient(45% 80% at 0% 100%, rgba(251, 191, 36, 0.08), transparent 70%),
+          linear-gradient(135deg, #111925 0%, #0a0f16 58%, #0b1017 100%);
+      }
+
+      .hero::before {
+        position: absolute;
+        inset: 0;
+        content: "";
+        background-image:
+          linear-gradient(to right, rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+          linear-gradient(to bottom, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+        background-size: 14mm 14mm;
+        -webkit-mask-image: radial-gradient(ellipse 75% 95% at 85% 5%, #000 10%, transparent 75%);
+        mask-image: radial-gradient(ellipse 75% 95% at 85% 5%, #000 10%, transparent 75%);
+      }
+
+      .hero-inner {
+        position: relative;
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 10mm;
+      }
+
+      .logo {
+        display: inline-block;
+        font-family: "Plus Jakarta Sans", "Inter", sans-serif;
+        font-size: 15pt;
+        font-weight: 800;
+        line-height: 1;
+        letter-spacing: -0.055em;
+        color: #ffffff;
+      }
+
+      .logo span {
+        color: #ff8a1f;
+      }
+
+      .role {
+        margin-top: 4mm;
+        color: #ffb25c;
+        font-family: "Plus Jakarta Sans", "Inter", sans-serif;
+        font-size: 7.4pt;
+        font-weight: 600;
+        letter-spacing: 0.035em;
+        line-height: 1.5;
+      }
+
+      .role .sep {
+        margin: 0 1.4mm;
+        color: rgba(255, 178, 92, 0.45);
+      }
+
+      h1 {
+        margin-top: 1.7mm;
+        font-family: "Plus Jakarta Sans", "Inter", sans-serif;
+        font-size: 25pt;
+        font-weight: 800;
+        line-height: 1.02;
+        letter-spacing: -0.05em;
+        color: #ffffff;
+      }
+
+      h1 span {
+        color: #ff9a3c;
+      }
+
+      .contact {
+        flex: none;
+        width: 61mm;
+        padding-top: 0.6mm;
+        text-align: left;
+      }
+
+      .contact-label {
+        padding-bottom: 1.6mm;
+        margin-bottom: 1.9mm;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+        color: #ffb25c;
+        font-family: "Plus Jakarta Sans", "Inter", sans-serif;
+        font-size: 6.6pt;
+        font-weight: 700;
+        letter-spacing: 0.17em;
+        text-transform: uppercase;
+      }
+
+      .contact-item {
+        display: flex;
+        align-items: flex-start;
+        gap: 1.7mm;
+        margin-bottom: 1.25mm;
+        color: #d7dfe9;
+        font-size: 7.5pt;
+        line-height: 1.35;
+        white-space: nowrap;
+      }
+
+      .contact-item svg {
+        flex: none;
+        width: 3mm;
+        height: 3mm;
+        margin-top: 0.55mm;
+        color: #ff982f;
+      }
+
+      .status {
+        display: inline-flex;
+        align-items: center;
+        gap: 1.6mm;
+        margin-top: 1.4mm;
+        padding: 1.2mm 2.6mm;
+        border: 1px solid rgba(52, 211, 153, 0.32);
+        border-radius: 999px;
+        background: rgba(52, 211, 153, 0.09);
+        color: #8ff0c8;
+        font-family: "Plus Jakarta Sans", "Inter", sans-serif;
+        font-size: 6.9pt;
+        font-weight: 600;
+        letter-spacing: 0.01em;
+        white-space: nowrap;
+      }
+
+      .status-dot {
+        width: 1.4mm;
+        height: 1.4mm;
+        border-radius: 999px;
+        background: #34d399;
+      }
+
+      /* ------------------------------------------------------------------ */
+      /*  Body                                                              */
+      /* ------------------------------------------------------------------ */
+
+      .body {
+        display: flex;
+        flex: 1;
+        flex-direction: column;
+        gap: 4.1mm;
+        padding: 6mm 14mm 5mm;
+      }
+
+      .section h2 {
+        display: flex;
+        align-items: center;
+        gap: 2.2mm;
+        padding-bottom: 1.2mm;
+        margin-bottom: 1.95mm;
+        border-bottom: 1px solid #e7e1d9;
+        color: #0d1520;
+        font-family: "Plus Jakarta Sans", "Inter", sans-serif;
+        font-size: 8pt;
+        font-weight: 800;
+        letter-spacing: 0.145em;
+        line-height: 1.2;
+        text-transform: uppercase;
+      }
+
+      .section h2 .num {
+        color: #c2410c;
+        font-size: 7.4pt;
+        font-weight: 800;
+        letter-spacing: 0.08em;
+      }
+
+      .section h2 .rule {
+        flex: 1;
+      }
+
+      .summary {
+        color: #2a3646;
+        font-size: 8.9pt;
+        line-height: 1.6;
+      }
+
+      .summary strong {
+        color: #0d1520;
+        font-weight: 650;
+      }
+
+      /* ------------------------------------------------------------------ */
+      /*  Competencies                                                      */
+      /* ------------------------------------------------------------------ */
+
+      .comp-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 7mm;
+      }
+
+      .comp-title {
+        margin-bottom: 1.6mm;
+        color: #0d1520;
+        font-family: "Plus Jakarta Sans", "Inter", sans-serif;
+        font-size: 8.6pt;
+        font-weight: 700;
+        letter-spacing: -0.015em;
+        line-height: 1.3;
+      }
+
+      .comp-list {
+        list-style: none;
+      }
+
+      .comp-list li {
+        position: relative;
+        padding-left: 3.1mm;
+        margin-bottom: 0.45mm;
+        color: #465365;
+        font-size: 7.9pt;
+        line-height: 1.38;
+      }
+
+      .comp-list li::before {
+        position: absolute;
+        top: 1.55mm;
+        left: 0;
+        width: 1.25mm;
+        height: 1.25mm;
+        border-radius: 999px;
+        background: #f97316;
+        content: "";
+      }
+
+      /* ------------------------------------------------------------------ */
+      /*  Experience                                                        */
+      /* ------------------------------------------------------------------ */
+
+      .job + .job {
+        margin-top: 3mm;
+        padding-top: 2.8mm;
+        border-top: 1px dashed #e3dcd3;
+      }
+
+      .job-head {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 4mm;
+      }
+
+      .job-title {
+        color: #0d1520;
+        font-family: "Plus Jakarta Sans", "Inter", sans-serif;
+        font-size: 10.6pt;
+        font-weight: 800;
+        letter-spacing: -0.025em;
+        line-height: 1.22;
+      }
+
+      .job-company {
+        margin-top: 0.7mm;
+        color: #465365;
+        font-size: 8.2pt;
+        line-height: 1.4;
+      }
+
+      .job-company strong {
+        color: #0d1520;
+        font-family: "Plus Jakarta Sans", "Inter", sans-serif;
+        font-weight: 700;
+      }
+
+      .job-company .dot {
+        margin: 0 1.3mm;
+        color: #c7bfb5;
+      }
+
+      .tenure {
+        flex: none;
+        margin-top: 0.3mm;
+        padding: 1.15mm 2.6mm;
+        border: 1px solid #f4c9a8;
+        border-radius: 999px;
+        background: #fff4ea;
+        color: #b93d0b;
+        font-family: "Plus Jakarta Sans", "Inter", sans-serif;
+        font-size: 7.1pt;
+        font-weight: 700;
+        letter-spacing: 0.02em;
+        line-height: 1.2;
+        white-space: nowrap;
+      }
+
+      .job-summary {
+        margin-top: 1.3mm;
+        color: #465365;
+        font-size: 8.35pt;
+        line-height: 1.5;
+      }
+
+      .exp-list {
+        margin-top: 1.7mm;
+        list-style: none;
+      }
+
+      .exp-list li {
+        position: relative;
+        padding-left: 4mm;
+        margin-bottom: 0.95mm;
+        color: #2a3646;
+        font-size: 8.35pt;
+        line-height: 1.5;
+      }
+
+      .exp-list li:last-child {
+        margin-bottom: 0;
+      }
+
+      .exp-list li::before {
+        position: absolute;
+        top: 1.55mm;
+        left: 0.2mm;
+        width: 1.55mm;
+        height: 1.55mm;
+        border-radius: 0.3mm;
+        background: #f97316;
+        content: "";
+        transform: rotate(45deg);
+      }
+
+      .exp-list strong {
+        color: #0d1520;
+        font-family: "Plus Jakarta Sans", "Inter", sans-serif;
+        font-weight: 700;
+      }
+
+      /* ------------------------------------------------------------------ */
+      /*  Focus areas                                                       */
+      /* ------------------------------------------------------------------ */
+
+      .focus-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 3.4mm;
+      }
+
+      .focus-card {
+        padding: 2.5mm 3mm 2.7mm;
+        border: 1px solid #ebe4db;
+        border-top: 0.85mm solid #f97316;
+        border-radius: 0 0 2mm 2mm;
+        background: #faf8f5;
+      }
+
+      .focus-kicker {
+        margin-bottom: 1.1mm;
+        color: #b93d0b;
+        font-family: "Plus Jakarta Sans", "Inter", sans-serif;
+        font-size: 6.3pt;
+        font-weight: 700;
+        letter-spacing: 0.13em;
+        text-transform: uppercase;
+      }
+
+      .focus-card h3 {
+        color: #0d1520;
+        font-family: "Plus Jakarta Sans", "Inter", sans-serif;
+        font-size: 8.8pt;
+        font-weight: 700;
+        letter-spacing: -0.02em;
+        line-height: 1.28;
+      }
+
+      .focus-card p {
+        margin-top: 1.1mm;
+        color: #526071;
+        font-size: 7.6pt;
+        line-height: 1.45;
+      }
+
+      /* ------------------------------------------------------------------ */
+      /*  Footer                                                            */
+      /* ------------------------------------------------------------------ */
+
+      .principles {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 1.3mm 3.2mm;
+        padding: 2mm 3.2mm;
+        border: 1px solid #ebe4db;
+        border-radius: 2mm;
+        background: #faf8f5;
+        color: #465365;
+        font-size: 7.7pt;
+        line-height: 1.35;
+      }
+
+      .principles .label {
+        color: #b93d0b;
+        font-family: "Plus Jakarta Sans", "Inter", sans-serif;
+        font-size: 6.6pt;
+        font-weight: 700;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+      }
+
+      .principles .divider {
+        width: 0.8mm;
+        height: 0.8mm;
+        border-radius: 999px;
+        background: #e0b592;
+      }
+
+      .footer {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 4mm;
+        margin-top: auto;
+        padding: 2.8mm 14mm 4.8mm;
+        color: #6b7686;
+        font-size: 7.2pt;
+      }
+
+      .footer .left {
+        display: inline-flex;
+        align-items: center;
+        gap: 2mm;
+        color: #0d1520;
+        font-family: "Plus Jakarta Sans", "Inter", sans-serif;
+        font-weight: 600;
+      }
+
+      .footer .left::before {
+        width: 1.6mm;
+        height: 1.6mm;
+        border-radius: 999px;
+        background: #f97316;
+        content: "";
+      }
+    </style>
+  </head>
+  <body>
+    <div class="page">
+      <header class="hero">
+        <div class="hero-inner">
+          <div class="identity">
+            <div class="logo">KSH<span>.</span></div>
+            <div class="role">
+              IT Service Management<span class="sep">|</span>IT Operations<span class="sep">|</span>Partner &amp;
+              Procurement Operations
+            </div>
+            <h1>Khandoker <span>Sakir Hussain</span></h1>
+          </div>
+
+          <div class="contact">
+            <div class="contact-label">Contact &amp; Availability</div>
+            <div class="contact-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="5" width="18" height="14" rx="2" />
+                <path d="m3 7 9 6 9-6" />
+              </svg>
+              <span>hello@kshussain.com</span>
+            </div>
+            <div class="contact-item">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.55V9h3.57v11.45z" />
+              </svg>
+              <span>linkedin.com/in/khandokersakirhussain</span>
+            </div>
+            <div class="contact-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" />
+                <circle cx="12" cy="10" r="3" />
+              </svg>
+              <span>Malaysia &amp; International</span>
+            </div>
+            <div class="status"><span class="status-dot"></span>Open to Opportunities</div>
+          </div>
+        </div>
+      </header>
+
+      <main class="body">
+        <section class="section">
+          <h2><span class="num">01</span>Professional Summary</h2>
+          <p class="summary">
+            IT operations and service management professional with <strong>12+ years of experience</strong> driving
+            operational excellence across IT service desks, Oracle ERP controls, and partner governance—including
+            <strong>9+ years at bKash, Bangladesh's leading fintech</strong>. Known for bringing structure to complex
+            processes, balancing service quality with strong controls, and keeping stakeholders aligned in high-trust
+            environments.
+          </p>
+        </section>
+
+        <section class="section">
+          <h2><span class="num">02</span>Core Competencies</h2>
+          <div class="comp-grid">
+            <div>
+              <h3 class="comp-title">IT Service Management &amp; Operations</h3>
+              <ul class="comp-list">
+                <li>IT Service Management (ITSM)</li>
+                <li>Service Desk Operations</li>
+                <li>Incident &amp; Request Management</li>
+                <li>Escalation &amp; SLA Management</li>
+                <li>IT Asset Lifecycle</li>
+                <li>Process Documentation &amp; SOPs</li>
+                <li>Operational Continuity</li>
+              </ul>
+            </div>
+            <div>
+              <h3 class="comp-title">ERP &amp; Controls</h3>
+              <ul class="comp-list">
+                <li>Oracle ERP Migration Support</li>
+                <li>Internal Controls</li>
+                <li>Segregation of Duties</li>
+                <li>Audit Readiness</li>
+                <li>Risk &amp; Change Management</li>
+                <li>Control Documentation</li>
+              </ul>
+            </div>
+            <div>
+              <h3 class="comp-title">Partner &amp; Procurement Operations</h3>
+              <ul class="comp-list">
+                <li>Partner Governance</li>
+                <li>Procurement Coordination</li>
+                <li>Vendor Management</li>
+                <li>Contract &amp; Renewal Tracking</li>
+                <li>Stakeholder Management</li>
+                <li>Performance &amp; Compliance Follow-up</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <section class="section">
+          <h2><span class="num">03</span>Professional Experience</h2>
+
+          <article class="job">
+            <div class="job-head">
+              <div>
+                <h3 class="job-title">IT Operations, Service Management &amp; Partner Governance</h3>
+                <p class="job-company">
+                  <strong>bKash Limited</strong><span class="dot">•</span>Fintech<span class="dot">•</span>Bangladesh
+                </p>
+              </div>
+              <span class="tenure">9+ years</span>
+            </div>
+            <p class="job-summary">
+              A long-tenure chapter at Bangladesh's leading fintech—keeping critical services dependable, controls
+              strong, and partner operations accountable.
+            </p>
+            <ul class="exp-list">
+              <li>
+                <strong>IT Service Management &amp; Operations:</strong> Service desk operations, incident and request
+                lifecycle, SLA discipline, and a dependable end-user experience.
+              </li>
+              <li>
+                <strong>Oracle ERP Migration &amp; Controls:</strong> Migration support, process and internal controls,
+                clear documentation, and audit-ready ways of working.
+              </li>
+              <li>
+                <strong>Partner &amp; Procurement Operations:</strong> Partner governance, procurement coordination,
+                vendor accountability, and alignment across business stakeholders.
+              </li>
+            </ul>
+          </article>
+
+          <article class="job">
+            <div class="job-head">
+              <div>
+                <h3 class="job-title">IT Service Desk &amp; Operations</h3>
+                <p class="job-company">
+                  <strong>Earlier Career</strong><span class="dot">•</span>Enterprise IT
+                </p>
+              </div>
+              <span class="tenure">3+ years</span>
+            </div>
+            <p class="job-summary">
+              Built the foundation for a career in operations—supporting end users, resolving incidents, and learning
+              how reliable service earns trust.
+            </p>
+            <ul class="exp-list">
+              <li>Delivered frontline and escalated support across end-user technology and business applications.</li>
+              <li>Managed incident resolution, asset handling, and service discipline in deadline-driven environments.</li>
+              <li>Developed the habits that still shape my work: listen closely, document clearly, follow through.</li>
+            </ul>
+          </article>
+        </section>
+
+        <section class="section">
+          <h2><span class="num">04</span>Selected Focus Areas</h2>
+          <div class="focus-grid">
+            <div class="focus-card">
+              <div class="focus-kicker">ERP Governance</div>
+              <h3>Oracle ERP Migration &amp; Controls</h3>
+              <p>Supported migration and control design to keep critical processes accurate, traceable, and audit-ready.</p>
+            </div>
+            <div class="focus-card">
+              <div class="focus-kicker">IT Service Management</div>
+              <h3>Service Desk at Fintech Scale</h3>
+              <p>Brought structure to incident and request handling to deliver a consistent, trustworthy service experience.</p>
+            </div>
+            <div class="focus-card">
+              <div class="focus-kicker">Partner Operations</div>
+              <h3>Partner &amp; Procurement Governance</h3>
+              <p>Established clear ownership, cadence, and tracking to make partner and procurement activity more predictable.</p>
+            </div>
+          </div>
+        </section>
+
+        <div class="principles">
+          <span class="label">How I operate</span>
+          <span>Clarity first</span><span class="divider"></span>
+          <span>Own the follow-through</span><span class="divider"></span>
+          <span>Control without bureaucracy</span><span class="divider"></span>
+          <span>Calm under pressure</span>
+        </div>
+      </main>
+
+      <footer class="footer">
+        <span class="left">Open to Opportunities — Malaysia &amp; International</span>
+        <span>References available upon request</span>
+      </footer>
+    </div>
+  </body>
+</html>
